@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff6e3">
+  <title>一笔之力 · Lion Lab</title>
+  <link rel="icon" href="assets/bean.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="physics.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <h1><img alt="一笔之力" src="assets/title.svg"></h1>
+        <span class="day">DAY 01</span>
+      </div>
+      <div class="tools">
+        <div class="score" aria-label="本次入杯数">
+          <svg viewBox="0 0 36 32" aria-hidden="true">
+            <g stroke="#663722" stroke-linecap="round" stroke-width="2.3">
+              <path d="M25 11Q36 7 33 16Q31 21 24 21" fill="#fcdbab"/>
+              <path d="M3 10Q3 27 15 27Q27 27 27 10Z" fill="#f77a50"/>
+              <path d="M10 6Q8 4 10 2M16 6Q14 4 16 2M22 6Q20 4 22 2M3 29H28" fill="none"/>
+              <path d="M8 14L9 17" stroke="#ffe4a8"/>
+            </g>
+          </svg>
+          <span>入杯</span><strong id="points">0</strong>
+        </div>
+        <button class="icon" id="sound" aria-label="音效" aria-pressed="true" title="关闭音效">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9H7L12.5 4V20L7 15H3Z"/>
+            <path class="audible" d="M16 8Q19 12 16 16M19 5Q24.5 12 19 19"/>
+            <path class="silent" d="M16 9L22 15M16 15L22 9"/>
+          </svg>
+        </button>
+        <button class="icon" id="help" title="怎么玩" aria-label="怎么玩" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.7 8C7.9 2.6 16.6 2.8 16.6 8C16.6 11.9 12 11.4 12 15" stroke-width="2.6"/>
+            <circle cx="12" cy="19.5" r="1.45" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="frame">
+      <section id="board" tabindex="0" role="application" aria-label="画线接咖啡豆" aria-describedby="keyboard" data-phase="ready">
+        <svg id="world" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="spark" d="M0 -14 Q2 -2 11 0 Q2 2 0 14 Q-2 2 -11 0 Q-2 -2 0 -14Z" fill="#ffbf45" stroke="#af5827" stroke-width="1.7" stroke-linejoin="round"/>
+          </defs>
+          <g id="cup">
+            <ellipse cx="8" cy="104" rx="122" ry="17" fill="#773909" opacity=".25"/>
+            <g class="steam" fill="none" stroke="white" stroke-linecap="round" stroke-width="5">
+              <path d="M-26 -31 C-40 -47 -15 -54 -28 -69"/>
+              <path d="M0 -34 C-17 -52 15 -66 0 -87"/>
+              <path d="M26 -31 C12 -47 37 -54 24 -69"/>
+            </g>
+            <g class="ceramic">
+              <image x="-124" y="-24" width="264" height="152" href="assets/mug.svg"/>
+            </g>
+          </g>
+          <g id="guide" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line id="ghost" stroke="#995926" stroke-opacity=".65" stroke-width="4" stroke-dasharray="11 13"/>
+            <circle id="from" r="7" fill="#fff7e5" stroke="#a96531" stroke-width="3"/>
+            <g id="pen">
+              <g class="pencil" stroke="#6b381e" stroke-width="2.8">
+                <g transform="rotate(35)">
+                  <path d="M0 0L-8 -17V-61Q-8 -66 -3 -66H3Q8 -66 8 -61V-17Z" fill="#ffca56"/>
+                  <path d="M0 -17V-53" stroke="#e08027" stroke-width="3"/>
+                  <path d="M-8 -53H8V-61Q8 -66 3 -66H-3Q-8 -66 -8 -61Z" fill="#f98b6a"/>
+                  <path d="M-8 -54H8V-48H-8Z" fill="#fff4ce"/>
+                  <path d="M-8 -17L0 -21L8 -17L0 0Z" fill="#ffdf9c"/>
+                  <path d="M-3 -6L0 0L3 -6Z" fill="#6b381e"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g id="ramp" stroke-linecap="round" visibility="hidden">
+            <line id="edge" stroke="#603218" stroke-width="10"/>
+            <line id="ink" stroke="#f9aa39" stroke-width="5"/>
+            <circle id="start" r="6" fill="#fff1c8" stroke="#603218" stroke-width="3"/>
+            <circle id="end" r="6" fill="#fff1c8" stroke="#603218" stroke-width="3"/>
+          </g>
+          <g id="accents">
+            <g class="rays" stroke="#c97428" stroke-linecap="round" stroke-width="4.5">
+              <path d="M-48 -12L-62 -18M-40 -28L-51 -39M-25 -40L-28 -53"/>
+            </g>
+            <use href="#spark" x="52" y="-21"/>
+            <use href="#spark" transform="translate(66 -2) scale(.54)"/>
+            <g id="down" fill="none" stroke="#9f5a28" stroke-linecap="round" stroke-width="3.8">
+              <path d="M0 51V53 M0 64V66 M0 77V79 M-9 85L0 94L9 85"/>
+            </g>
+          </g>
+          <g id="bean">
+            <g class="float"><image width="82" height="82" x="-41" y="-41" href="assets/bean.svg"/></g>
+          </g>
+          <g id="confetti"></g>
+        </svg>
+        <div id="outcome"></div>
+      </section>
+    </div>
+    <footer>
+      <div id="message" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button id="hint" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7zM9.5 19h5M11 22h2M9.5 9l2.5 2.5L14.5 9M12 12v4"/></svg>
+          <span>提示</span>
+        </button>
+        <button id="retry" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.6 8.6 0 1 1 2 8M3.5 4v6h6"/></svg>
+          <span>重来</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="guidebook" aria-labelledby="heading">
+    <form method="dialog">
+      <button class="icon" aria-label="关闭说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+      <img src="assets/bean.svg" alt="" width="60" height="60">
+      <h2 id="heading">一笔接住咖啡豆</h2>
+      <ol>
+        <li>从豆子左下方按住，往右下方拖，画一条斜坡。</li>
+        <li>松手落豆，从上方掉进杯口就得 1 分。虚线只是参考，试试自己的路线。</li>
+        <li>可随时点「重来」换一颗豆子，保留本页得分。需要示范时点「提示」。</li>
+      </ol>
+      <p id="keyboard">键盘玩法：聚焦画面后用方向键移动斜坡，按住 Shift 配合方向键调整末端，空格落豆，R 重来。</p>
+      <button class="primary">来试试</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,215 @@
+:root {
+  --chocolate: #512f21;
+  --caramel: #96542f;
+  --paper: #fff9ec;
+  --rim: #633823;
+  --round: clamp(20px, 2.2vw, 32px);
+  font-family: ui-rounded, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--chocolate);
+  background: #fff6e4;
+}
+* { box-sizing: border-box }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #fffdf5bf, transparent 80%),
+    linear-gradient(#b7803a0b 1.3px, transparent 1.3px) center / 27px 27px,
+    linear-gradient(90deg, #b7803a0b 1.3px, transparent 1.3px) center / 27px 27px,
+    #fcf1d9;
+}
+main {
+  width: min(92vw, 1160px, max(670px, (100svh - 206px) * 1.786));
+  padding-block: 24px 29px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+header, footer, .tools, .brand, .score, .actions { display: flex; align-items: center }
+header, footer { justify-content: space-between; padding: 0 4px }
+header { margin-bottom: clamp(15px, 2.6svh, 26px) }
+.brand { gap: 17px }
+h1 { margin: 0 }
+h1 img { display: block; width: clamp(180px, 17vw, 226px) }
+.day {
+  font: 900 13px/1.2 ui-rounded, "Trebuchet MS", sans-serif;
+  letter-spacing: 1.3px;
+  color: #87411f;
+  border: 1.6px solid #d08745;
+  border-radius: 9px;
+  background: #ffe2a5;
+  padding: 5px 9px 4px 10px;
+  transform: rotate(-5deg);
+  white-space: nowrap;
+}
+.tools, .actions { gap: 13px }
+.score {
+  gap: 8px;
+  margin-right: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.score svg { width: 33px }
+.score strong { font: 800 25px/1.1 "Trebuchet MS",sans-serif; min-width: .75em }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 23px;
+  height: 47px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--chocolate);
+  background-color: var(--paper);
+  border: 2px solid var(--rim);
+  border-radius: 99px;
+  box-shadow: 0 3px var(--rim);
+  transition: transform .13s, box-shadow .13s, background-color .13s;
+  touch-action: manipulation;
+}
+button.icon { padding: 0; width: 44px; height: 44px; box-shadow: 0 2px var(--rim) }
+button svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; fill: none }
+button.primary { background: #ffac52 }
+button:focus-visible, #board:focus-visible { outline: 3px solid #40796b; outline-offset: 4px }
+@media (hover: hover) {
+  button:hover { background-color: #ffedc3; transform: translateY(-2px); box-shadow: 0 5px var(--rim) }
+  button.primary:hover { background-color: #ffbe70 }
+}
+button:active, #hint[aria-pressed="true"] { transform: translateY(2px); box-shadow: none; background-color: #ffe0a4 }
+#sound[aria-pressed="true"] .silent, #sound[aria-pressed="false"] .audible { display:none }
+.frame {
+  padding: 6px;
+  background: #fffaef;
+  border: 2.5px solid var(--rim);
+  border-radius: var(--round);
+  box-shadow: 0 5px var(--rim), 0 18px 32px -10px #7b462135;
+}
+#board {
+  position: relative;
+  cursor: crosshair;
+  aspect-ratio: 1000 / 560;
+  background: #fff0d5 url("assets/cafe.webp") center / 100% 100% no-repeat;
+  border-radius: calc(var(--round) - 8px);
+  overflow: hidden;
+  touch-action: none;
+  isolation: isolate;
+  -webkit-touch-callout: none;
+  container-type: inline-size;
+}
+#board[data-phase="falling"] { cursor: default }
+#world { display:block; width:100%; height:100%; position:absolute; pointer-events:none }
+#outcome {
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  pointer-events:none;
+  font-size: clamp(18px, 2.6cqw, 31px);
+  font-weight: 900;
+  color: var(--chocolate);
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  text-shadow: 0 2px 0 #fff9e6;
+}
+#outcome:not(:empty) { animation: pop .32s cubic-bezier(.22,1.58,.47,.98) }
+#board[data-phase="won"] #outcome { color: #b9481d }
+#board[data-phase="won"] #outcome::before, #board[data-phase="won"] #outcome::after {
+  content: "✦";
+  color: #eba022;
+  font-size: .77em;
+  margin: 0 .55em;
+}
+#board:is([data-phase="ready"],[data-phase="drawing"]) .float { animation: hover 2.7s ease-in-out infinite }
+#board:not([data-phase="ready"]) #accents { display:none }
+#board[data-phase="won"] .ceramic { animation: cheer .52s ease-out; transform-origin:0 100px }
+#board[data-phase="won"] .steam { opacity: 0 }
+#board[data-phase="missed"] .ceramic { animation: shake .4s }
+#board[data-hint] #ghost { stroke-opacity:.93; stroke:#7a3e1c; stroke-width:5 }
+#board[data-hint] .pencil { animation: tap 1.1s ease-in-out infinite }
+#board[data-phase="ready"] #down { animation: nudge 1.8s ease-in-out infinite }
+#accents use { animation: glint 2.3s infinite }
+.steam path { opacity:.85; animation: rise 3.4s ease-in-out infinite }
+.steam path:nth-child(2) { animation-delay: -1.8s }
+.steam path:nth-child(3) { animation-delay: -.9s }
+footer { margin-top: clamp(23px, 3.7svh, 37px); gap: 16px }
+#message {
+  font-size: clamp(15px, 1.45vw, 18px);
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  display: flex; gap: 12px; align-items: center;
+}
+#message::before { content:""; width:9px; height:9px; background:#ef8b40; transform:rotate(45deg); border:1.5px solid #793e1c; border-radius:3px; flex:none }
+dialog {
+  position:fixed; max-width:min(92vw, 420px); border:2px solid var(--rim); border-radius:26px;
+  background:var(--paper); color:var(--chocolate); padding:24px 30px; text-align:center;
+  box-shadow:0 6px var(--rim),0 14px 46px #48251533; line-height:1.6;
+}
+dialog::backdrop { background:#34180970; backdrop-filter:blur(3px) }
+dialog[open] { animation:pop .2s ease-out }
+dialog .icon { position:absolute; top:14px; right:14px; border:0; box-shadow:none }
+dialog .primary { width:100% }
+dialog ol { padding-left:1.5em; text-align:left }
+dialog li { margin:9px 0 }
+dialog h2 { margin:0 }
+dialog p { font-size:13px; text-align:left; color:#74503a; margin-bottom:23px }
+@keyframes pop { from { scale:.7; opacity:0 } to { scale:1; opacity:1 } }
+@keyframes hover { 0%,100% { transform:translateY(-3px) rotate(-3deg) } 50% { transform:translateY(3px) rotate(3deg) } }
+@keyframes nudge { 50% { transform:translateY(5px) } }
+@keyframes glint { 50% { opacity:.45 } }
+@keyframes rise { 0% { opacity:0; transform:translate(2px,9px) } 45% { opacity:1 } 100% { opacity:0; transform:translate(-3px,-14px) } }
+@keyframes cheer { 25% { transform:scale(1.08,.9) } 60% { transform:translateY(-9px) rotate(-4deg) } }
+@keyframes shake { 25%,75% { transform:translateX(3px) } 50% { transform:translateX(-3px) } }
+@keyframes tap { 50% { transform:translate(4px,-5px) } }
+@media (max-aspect-ratio: 1/1) {
+  main { width: min(94vw, max(300px, (100svh - 244px) * .788), 780px) }
+  #board { aspect-ratio:520/660; background-image:url("assets/cafe-portrait.webp") }
+  #outcome { top: 11% }
+  footer { flex-direction:column; margin-top:24px; gap:19px }
+  #message { font-size:clamp(13px, 3.8vw, 17px); letter-spacing:0; gap:7px }
+  #message::before { display:none }
+  .actions { width:100%; justify-content:center; gap:18px }
+  .actions button { width: min(44%, 154px) }
+}
+@media (max-width: 660px) {
+  .brand { gap: 7px }
+  h1 img { width: clamp(120px,34vw,169px) }
+  .tools { gap:8px }
+  .day { display:none }
+  .score { margin-right: 3px; gap: 6px }
+  .score span { display:none }
+  .score strong { font-size:21px }
+  .score svg { width:28px }
+  header { padding:0 2px; margin-bottom:18px }
+  .frame { padding:4px }
+  #board { border-radius:calc(var(--round) - 6px) }
+  main { padding-block:16px 21px }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 600px) {
+  main { width: min(94vw, max(310px, (100svh - 117px)*1.786)); padding:5px 0 10px }
+  header { margin-bottom:6px }
+  footer { gap:6px; margin-top:12px }
+  h1 img { width:115px }
+  .brand, .tools, .actions { gap:8px }
+  .day, #message::before { display:none }
+  #message { font-size:13px; letter-spacing:0 }
+  button, button.icon { height:37px; font-size:14px; gap:5px }
+  button { padding:0 11px }
+  button.icon { width:37px }
+  .frame { padding:3px; border-radius:17px }
+  #board { border-radius:12px }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 620px) {
+  main { padding-block:6px 12px }
+  header { margin-bottom:10px }
+  footer { margin-top:17px; gap:13px }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation:none !important;transition:none !important }
+}
