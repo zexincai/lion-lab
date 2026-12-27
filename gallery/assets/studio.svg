@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 434" fill="#fffdf4" stroke="#18243b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <title>戴着护目镜的小狮子在工作台前试验，旁边是咖啡、试剂和电脑</title>
+  <defs>
+    <path id="star" d="M0-16Q1-2 14 0Q1 2 0 16Q-1 2-14 0Q-2-2 0-16Z" fill="#ffc52f" stroke-width="3.4"/>
+  </defs>
+  <!-- A few instruments floating over the workbench -->
+  <path stroke="none" fill="#ffdc76" d="M68 387C48 330 89 297 125 271C144 258 116 197 172 137C236 68 325 60 390 99C458 140 477 181 520 187C604 198 619 277 591 327Q577 357 585 387Z" opacity=".48"/>
+  <path d="M75 303C-46 157 163 64 402 180S626 393 592 397" fill="none" stroke-width="2.2" stroke-dasharray="6 10" opacity=".5"/>
+  <g transform="translate(500 83) rotate(-27)">
+    <circle r="44" fill="#558bf4" stroke-width="4.2"/>
+    <path d="M-15-40Q-5-27 25-31M-33-25Q-9-11 19-16M3 33Q10 37 22 30" stroke="#9fcbff" stroke-width="7" fill="none"/>
+    <path d="M-44-13 C-118-8-78 21 0 20S119-6 44-13L45-1C92 3 29 8 0 8S-92 3-45-1Z" stroke-width="4" fill="#fff9e6"/>
+    <circle cx="-52" cy="-44" r="7" fill="#ff6846" stroke-width="3.2"/>
+  </g>
+  <use href="#star" x="409" y="37"/><use href="#star" x="595" y="165"/>
+  <use href="#star" transform="translate(52 144) scale(.86)"/>
+  <path d="M154 67l12 16m-31 1 16 9M176 58l4 16" stroke-width="5" fill="none"/>
+  <g fill="#ff6846" stroke-width="3.8">
+    <path d="M557 156l-18 31h18l-6 25 27-36h-18l10-20Z"/>
+    <path d="M88 43L72 74l16-1-7 23 28-35H93l9-18Z"/>
+  </g>
+  <g transform="rotate(-5 304 194)">
+    <!-- Mane, ears and face -->
+    <path fill="#ff8839" d="M193 170C161 141 174 98 216 96C204 60 241 34 276 50C292 12 343 18 355 54C390 27 434 56 424 100C468 107 471 153 450 178C483 205 468 247 435 253C443 294 406 314 374 301Q350 329 314 306Q282 334 247 303C209 317 177 291 188 256C146 241 150 192 193 170Z"/>
+    <path stroke="none" fill="#f36539" d="M170 222Q192 247 217 229Q234 272 277 265Q374 301 442 234L435 253Q439 311 374 299Q351 324 311 302Q283 330 248 300Q197 317 190 254Z"/>
+    <path d="M245 94q-3-14 12-23M292 51q13-14 26-8M190 140q0-15 11-20" fill="none" stroke="#ffcb68" stroke-width="7"/>
+    <circle cx="226" cy="129" r="29" fill="#ffc746"/><circle cx="226" cy="129" r="13" fill="#ff9868" stroke-width="3.5"/>
+    <circle cx="398" cy="129" r="29" fill="#ffc746"/><circle cx="398" cy="129" r="13" fill="#ff9868" stroke-width="3.5"/>
+    <path d="M215 183C220 129 252 100 294 101L282 82Q302 82 318 98L331 79L340 104Q399 112 409 177C436 245 371 282 314 282C247 282 196 246 215 183Z" fill="#ffcb48"/>
+    <path d="M261 220C257 206 280 186 312 193C353 183 385 206 372 238C356 284 264 277 261 220Z" stroke="none" fill="#fff6d8"/>
+    <path d="M254 135q8-8 19-4M351 131q9-5 20 4" stroke-width="5" fill="none"/>
+    <!-- Oversized safety glasses -->
+    <path d="M208 158l-15-6v16l18 6M416 157l15-5v16l-18 6M300 164q13-10 25 0" fill="#18243b" stroke-width="7"/>
+    <path fill="#c3eef2" stroke-width="7" d="M217 146Q246 141 285 146Q305 147 302 169L297 190Q293 207 262 207H246Q222 207 216 187L210 163Q207 149 217 146Z"/>
+    <path fill="#c3eef2" stroke-width="7" d="M404 146Q374 141 340 146Q321 147 323 169L328 190Q332 207 362 207H378Q403 207 409 187L415 163Q418 149 404 146Z"/>
+    <path d="M244 154l-17 23m29-22-24 34m124-35-18 24m31-24-26 37" fill="none" stroke="#fff" stroke-width="6"/>
+    <g fill="#18243b" stroke="none"><ellipse cx="270" cy="179" rx="7" ry="11"/><ellipse cx="357" cy="179" rx="7" ry="11"/></g>
+    <g stroke="none" fill="#ff9562"><ellipse cx="241" cy="220" rx="13" ry="7"/><ellipse cx="385" cy="220" rx="13" ry="7"/></g>
+    <path fill="#18243b" d="M301 208Q314 204 325 208Q332 212 315 222Q310 223 301 214Q297 210 301 208Z"/>
+    <path d="M314 223v3Q305 241 291 230M314 226Q323 241 337 230" stroke-width="5" fill="none"/>
+  </g>
+  <!-- Jacket and paws -->
+  <path d="M189 392Q180 281 266 272Q323 298 373 265Q456 264 457 389Z"/>
+  <path d="M273 278l57 94 29-98q-48 23-86 4Z" fill="#60d8b4"/>
+  <path d="M276 273l53 101-74-47 11-18-21-5 10-24ZM361 269l-32 105 67-61-16-11 19-12-15-20Z"/>
+  <path d="M215 286q-28 35-57-4l-42 23Q144 383 218 359L234 343"/>
+  <path d="M156 267q-42-15-51 10l-8 23 33 25 46-34z" fill="#ffca4b"/>
+  <path d="M158 279l17 22-42 37-19-29Z" fill="#e4eeff"/>
+  <g transform="rotate(-12 113 250)">
+    <path d="M99 173v43l-42 66q-7 19 13 19h94q17-3 11-20l-43-65v-43Z" fill="#f5fcff"/>
+    <rect x="91" y="157" width="50" height="17" rx="7" fill="#d3eeff"/>
+    <path d="M85 251q13-13 32-2t28-1l22 36q3 8-6 8H71q-9 0-5-9Z" fill="#60d8b4" stroke-width="3"/>
+    <path d="M114 186h-10m11 13h-11m11 13h-11" stroke-width="3"/>
+    <g fill="#fffdf4" stroke-width="2.7"><circle cx="92" cy="280" r="5"/><circle cx="114" cy="265" r="6"/><circle cx="142" cy="279" r="3"/></g>
+    <g fill="#60d8b4" stroke-width="3.5"><circle cx="119" cy="136" r="8"/><circle cx="96" cy="108" r="12"/><circle cx="136" cy="91" r="5"/></g>
+  </g>
+  <path d="M174 289q23-7 9-29q-19-24-32-9q-7 6 4 17l-2 3q-5 8 7 14q1 9 14 4Z" fill="#ffcc4a"/>
+  <path d="M222 384Q206 329 252 339L276 342Q300 348 292 386Z" fill="#ffcd54"/>
+  <path d="M242 356v9m17-7v9" stroke-width="3.6"/>
+  <!-- Desk, mug and portable computer -->
+  <rect x="43" y="384" width="575" height="23" rx="10" fill="#ffbd39"/>
+  <path d="M21 385h612M76 421h65m18 0h9m284 0h103" stroke-width="4"/>
+  <path d="M109 337Q71 330 83 357q6 12 29 7" fill="none" stroke-width="11"/>
+  <path d="M109 337Q71 330 83 357q6 12 29 7" fill="none" stroke-width="4" stroke="#ffae79"/>
+  <path d="M103 327h74q-2 55-34 56h-10q-30 0-30-56Z" fill="#ff6846"/>
+  <path d="M118 340q0 8 4 11" fill="none" stroke="#fff2ce" stroke-width="5"/>
+  <path d="M134 351q5 10 12 0q9 10 13 0" fill="none" stroke-width="3"/>
+  <path d="M292 371h214v12H261q-17-1-16-12Z" fill="#99baf6"/>
+  <path d="M325 384l35-122q3-12 17-12H555q18 0 13 17l-31 114Z" fill="#18243b"/>
+  <path d="M339 383l34-122q3-11 15-11h175q16 0 12 16l-30 110q-3 7-13 7Z" fill="#6597f8"/>
+  <path d="M384 284l4-17h31" fill="none" stroke="#afccff" stroke-width="5"/>
+  <g transform="translate(461 316) skewX(-14)">
+    <circle r="33" stroke-width="4.5" fill="#ffcd40"/>
+    <path d="M-10-7l-10 8 10 7m20-15 10 8-10 7M3-12l-6 24" fill="none" stroke-width="4.5"/>
+  </g>
+  <path d="M575 352l24-62 12-12 1 17-26 67" fill="#ff8652" stroke-width="3.5"/>
+  <path d="M580 334l23-28 9 8-27 44" fill="#ffcd40" stroke-width="3.5"/>
+  <path d="M566 336h45l-6 47h-34Z" fill="#60d8b4" stroke-width="4"/>
+  <path d="M575 345l2 18" fill="none" stroke="#f1fff8" stroke-width="3"/>
+  <use href="#star" transform="translate(603 239) scale(.8)"/>
+  <use href="#star" transform="translate(37 220) scale(.65)"/>
+</svg>
