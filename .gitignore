@@ -1,0 +1,30 @@
+# Machine-specific files and private samples
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+!.env.sample
+**/data/local/
+*.pem
+*.key
+
+# JavaScript, browser tests and builds
+node_modules/
+.pnpm-store/
+.vite/
+.next/
+.expo/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
