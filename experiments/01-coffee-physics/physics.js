@@ -4,11 +4,11 @@
 
   const DT = 1 / 120;
 
-  function create({ width, height, bean, cup, line }) {
+  function create({ width, height, bean, cup, line, restitution = 0.24 }) {
     const { x, y, r } = bean;
     const lip = r * 0.15;
     const surfaces = [];
-    if (line) surfaces.push(line);
+    if (line) surfaces.push({ ...line, isRamp: true });
     // The inside faces, not the centres of the rounded walls, define the opening.
     for (const side of [-1, 1]) {
       const wallX = cup.x + side * (cup.halfWidth + lip);
@@ -20,7 +20,8 @@
     }
     return {
       x, y, r, vx: 0, vy: 0, angle: 0, spin: 0, time: 0, status: 'falling',
-      width, height, cup, surfaces, gravity: height * 2.6,
+      width, height, cup, surfaces, gravity: height * 2.6, restitution,
+      firstBounceHeight: null, firstPeak: null, risingFrom: null,
       anchorX: x, anchorY: y, anchorTime: 0
     };
   }
@@ -55,13 +56,35 @@
     if (normalSpeed >= 0) return;
     // Suppress tiny rebounds at rest. A rolling disc has inertia m*r²/2,
     // so one third of its contact slip cancels the slip via translation + spin.
-    const bounce = -normalSpeed > 0.2 * Math.sqrt(s.gravity * s.r) ? 0.24 : 0;
+    const bounce = -normalSpeed > 0.2 * Math.sqrt(s.gravity * s.r) ? s.restitution : 0;
     const impulse = -(1 + bounce) * normalSpeed;
     const slip = -ny * s.vx + nx * s.vy - s.spin * s.r;
     const friction = Math.max(-0.38 * impulse, Math.min(0.38 * impulse, -slip / 3));
     s.vx += nx * impulse - ny * friction;
     s.vy += ny * impulse + nx * friction;
     s.spin -= 2 * friction / s.r;
+    return true;
+  }
+
+  // Measure the first uninterrupted rise of the centre after it hits the
+  // drawn ramp. A later impulse (including a bank off the cup) ends the rise.
+  function resolveContacts(s) {
+    for (const surface of s.surfaces) {
+      if (!collide(s, surface)) continue;
+      s.risingFrom = null;
+      if (surface.isRamp && s.firstBounceHeight === null) {
+        s.firstBounceHeight = 0;
+        s.firstPeak = { x: s.x, y: s.y };
+        if (s.vy < 0) s.risingFrom = s.y;
+      }
+    }
+    if (s.risingFrom === null) return;
+    if (s.vy >= 0) {
+      s.risingFrom = null;
+    } else if (s.y < s.firstPeak.y) {
+      s.firstBounceHeight = s.risingFrom - s.y;
+      s.firstPeak = { x: s.x, y: s.y };
+    }
   }
 
   function step(s) {
@@ -77,7 +100,7 @@
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.angle += s.spin * dt;
-      for (const surface of s.surfaces) collide(s, surface);
+      resolveContacts(s);
 
       const { cup, r } = s;
       if (previousY < cup.y && s.y >= cup.y && s.vy > 0 &&

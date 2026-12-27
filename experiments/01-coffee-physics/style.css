@@ -9,6 +9,7 @@
   background: #fff6e4;
 }
 * { box-sizing: border-box }
+[hidden], html[data-day="1"] .experiment, html:not([data-day="1"]) .classic { display:none !important }
 body {
   min-height: 100vh;
   min-height: 100svh;
@@ -23,6 +24,7 @@ body {
 }
 main {
   width: min(92vw, 1160px, max(670px, (100svh - 206px) * 1.786));
+  container-type:inline-size;
   padding-block: 24px 29px;
   user-select: none;
   -webkit-user-select: none;
@@ -75,6 +77,7 @@ button {
   touch-action: manipulation;
 }
 button.icon { padding: 0; width: 44px; height: 44px; box-shadow: 0 2px var(--rim) }
+button > * { pointer-events:none }
 button svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; fill: none }
 button.primary { background: #ffac52 }
 button:focus-visible, #board:focus-visible { outline: 3px solid #40796b; outline-offset: 4px }
@@ -84,6 +87,22 @@ button:focus-visible, #board:focus-visible { outline: 3px solid #40796b; outline
 }
 button:active, #hint[aria-pressed="true"] { transform: translateY(2px); box-shadow: none; background-color: #ffe0a4 }
 #sound[aria-pressed="true"] .silent, #sound[aria-pressed="false"] .audible { display:none }
+.soft, #soft { --tone:#126c5c; --tint:#cce9d9 }
+.hard, #hard { --tone:#b6421b; --tint:#ffddbe }
+.modes, #vote { display:flex; align-items:center; gap:11px; font-weight:700 }
+.modes button, #vote button { color:var(--tone); padding:0 16px }
+.modes svg { width:33px; stroke-width:2.7 }
+.modes circle { fill:currentColor }
+.modes span { font:800 15px/1 "Trebuchet MS",sans-serif }
+.modes button[aria-pressed="true"], #vote button[aria-pressed="true"] {
+  background-color:var(--tint);
+  border-color:var(--tone);
+  box-shadow:0 2px var(--tone), inset 0 0 0 2px #ffffff73;
+  transform:translateY(1px);
+}
+button:disabled { cursor:default }
+#vote button { height:39px; font-size:16px }
+#vote button[aria-pressed="true"]::before { content:"♥" }
 .frame {
   padding: 6px;
   background: #fffaef;
@@ -105,6 +124,33 @@ button:active, #hint[aria-pressed="true"] { transform: translateY(2px); box-shad
 }
 #board[data-phase="falling"] { cursor: default }
 #world { display:block; width:100%; height:100%; position:absolute; pointer-events:none }
+#trails g { stroke:var(--tone); stroke-width:4.2 }
+#soft-peak, #hard-peak { fill:var(--paper); stroke-width:3.5 }
+#results {
+  position:absolute;
+  right:13%; top:8%;
+  padding:.72em .85em .6em;
+  border:1.7px solid #a36738;
+  border-radius:9px;
+  box-shadow:0 3px #91502238;
+  pointer-events:none;
+  background:#fff9e9f5;
+  font-size:clamp(12px,1.65cqw,18px);
+  line-height:1.5; font-weight:700;
+  transform:rotate(2deg);
+}
+#results::before {
+  content:""; position:absolute; left:30%; top:-.39em; width:40%; height:.82em;
+  background:#ffcd75cc; transform:rotate(-6deg);
+}
+.measure, .reading { display:flex; align-items:center; gap:.46em }
+.measure { justify-content:space-between; border-bottom:1px dashed #dcb57c; padding-bottom:.2em }
+.measure small { color:var(--caramel); font:700 .84em/1 sans-serif }
+.reading { margin-top:.25em; color:var(--tone) }
+.reading i { width:1.35em; border-top:.19em solid }
+.reading.hard i { border-top-style:dashed }
+.reading strong { text-align:right; min-width:3em; font:800 1.06em/1 "Trebuchet MS",sans-serif }
+#board[data-phase="drawing"] :is(#results, #trails) { opacity:.21 }
 #outcome {
   position: absolute;
   left: 50%;
@@ -139,6 +185,7 @@ button:active, #hint[aria-pressed="true"] { transform: translateY(2px); box-shad
 .steam path:nth-child(3) { animation-delay: -.9s }
 footer { margin-top: clamp(23px, 3.7svh, 37px); gap: 16px }
 #message {
+  text-wrap:balance;
   font-size: clamp(15px, 1.45vw, 18px);
   font-weight: 600;
   letter-spacing: .04em;
@@ -159,6 +206,7 @@ dialog ol { padding-left:1.5em; text-align:left }
 dialog li { margin:9px 0 }
 dialog h2 { margin:0 }
 dialog p { font-size:13px; text-align:left; color:#74503a; margin-bottom:23px }
+#switch-day { display:inline-block; color:var(--caramel); font-weight:700; font-size:15px; margin-bottom:16px; text-underline-offset:4px }
 @keyframes pop { from { scale:.7; opacity:0 } to { scale:1; opacity:1 } }
 @keyframes hover { 0%,100% { transform:translateY(-3px) rotate(-3deg) } 50% { transform:translateY(3px) rotate(3deg) } }
 @keyframes nudge { 50% { transform:translateY(5px) } }
@@ -167,8 +215,25 @@ dialog p { font-size:13px; text-align:left; color:#74503a; margin-bottom:23px }
 @keyframes cheer { 25% { transform:scale(1.08,.9) } 60% { transform:translateY(-9px) rotate(-4deg) } }
 @keyframes shake { 25%,75% { transform:translateX(3px) } 50% { transform:translateX(-3px) } }
 @keyframes tap { 50% { transform:translate(4px,-5px) } }
+@media (min-aspect-ratio: 1001/1000) and (max-height: 765px), (max-width: 975px) {
+  html[data-day="2"] .score span { display:none }
+  .modes button, #vote button { padding:0 11px; gap:6px; font-size:15px }
+  .modes svg { width:27px }
+  html[data-day="2"] .actions { gap:10px }
+  html[data-day="2"] .actions button { padding:0 14px; font-size:15px; gap:6px }
+}
 @media (max-aspect-ratio: 1/1) {
   main { width: min(94vw, max(300px, (100svh - 244px) * .788), 780px) }
+  html[data-day="2"] main { width:min(94vw, max(280px, (100svh - 301px) * .788), 780px) }
+  html[data-day="2"] header { flex-wrap:wrap; row-gap:17px }
+  html[data-day="2"] .score span { display:none }
+  .modes { order:3; width:100%; justify-content:center }
+  .modes button { width:min(48%,178px); height:42px; font-size:16px }
+  html[data-day="2"] .actions button { width:auto; padding-inline:0; flex:1; max-width:125px }
+  html[data-day="2"] #replay { flex:1.38; max-width:155px }
+  html[data-day="2"] footer { gap:12px; margin-top:18px }
+  html[data-day="2"] #message { min-height:39px; text-align:center }
+  #results { top:19%; right:5%; font-size:clamp(12px,3.5cqw,17px) }
   #board { aspect-ratio:520/660; background-image:url("assets/cafe-portrait.webp") }
   #outcome { top: 11% }
   footer { flex-direction:column; margin-top:24px; gap:19px }
@@ -190,6 +255,9 @@ dialog p { font-size:13px; text-align:left; color:#74503a; margin-bottom:23px }
   .frame { padding:4px }
   #board { border-radius:calc(var(--round) - 6px) }
   main { padding-block:16px 21px }
+  dialog { padding:18px 21px; font-size:14px; max-height:92svh }
+  dialog h2 { font-size:20px }
+  dialog p { margin-bottom:10px }
 }
 @media (min-aspect-ratio: 1001/1000) and (max-height: 600px) {
   main { width: min(94vw, max(310px, (100svh - 117px)*1.786)); padding:5px 0 10px }
@@ -204,11 +272,60 @@ dialog p { font-size:13px; text-align:left; color:#74503a; margin-bottom:23px }
   button.icon { width:37px }
   .frame { padding:3px; border-radius:17px }
   #board { border-radius:12px }
+  .modes, #vote { gap:6px }
+  .modes button, #vote button, html[data-day="2"] .actions button { padding-inline:8px; font-size:13px; gap:4px; height:36px }
+  html[data-day="2"] .actions, html[data-day="2"] .tools { gap:6px }
+  #results { font-size:11px; padding:.45em .6em }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 435px), (min-aspect-ratio: 1001/1000) and (max-width:680px) {
+  html[data-day="2"] h1 img { width:91px }
+  .modes svg, html[data-day="2"] .actions svg { display:none }
+  .modes span, #vote { font-size:12px }
+  html[data-day="2"] .score { margin-right:0; gap:3px }
+  html[data-day="2"] .score strong { font-size:18px }
+  html[data-day="2"] .score svg { width:24px }
+  html[data-day="2"] #message { font-size:12px }
+  html[data-day="2"] button.icon { width:33px; height:33px }
+  #results { right:3%; top:6%; font-size:10px }
+}
+@media (min-aspect-ratio:1001/1000) {
+  @container (max-width:840px) {
+    html[data-day="2"] .day { display:none }
+    html[data-day="2"] h1 img { max-width:22cqw }
+    html[data-day="2"] .score span { display:none }
+  }
+}
+@media (min-aspect-ratio:1001/1000) and (min-height:601px) and (max-height:870px) {
+  main { padding-block:17px 20px }
+}
+@media (max-aspect-ratio:1/1) {
+  @container (max-width:510px) {
+    html[data-day="2"] h1 img { width:min(37cqw,155px) }
+    html[data-day="2"] .tools { gap:7px }
+    html[data-day="2"] .brand { gap:7px }
+    html[data-day="2"] .score { gap:5px; margin-right:0 }
+    html[data-day="2"] .day { display:inline; font-size:10px; padding:4px 5px; letter-spacing:.6px }
+  }
+  @container (max-width:346px) {
+    html[data-day="2"] .day { display:none }
+    html[data-day="2"] .icon { width:37px; height:37px }
+  }
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 620px) {
   main { padding-block:6px 12px }
   header { margin-bottom:10px }
   footer { margin-top:17px; gap:13px }
+  html[data-day="2"] main { width:min(94vw,max(260px,(100svh - 215px)*.788)) }
+  html[data-day="2"] header { row-gap:9px }
+  html[data-day="2"] button { height:37px }
+  html[data-day="2"] .icon { width:37px }
+  html[data-day="2"] footer { gap:9px; margin-top:10px }
+}
+@media (max-width: 370px), (max-height:640px) and (max-aspect-ratio: 1/1) {
+  html[data-day="2"] .actions { gap:7px }
+  html[data-day="2"] .actions button { font-size:14px; gap:4px }
+  html[data-day="2"] .actions svg { width:16px }
+  #vote { font-size:14px; gap:7px }
 }
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation:none !important;transition:none !important }

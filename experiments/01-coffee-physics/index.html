@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fff6e3">
-  <title>一笔之力 · Lion Lab</title>
+  <title>一笔之力 · 弹力实验 · Lion Lab</title>
   <link rel="icon" href="assets/bean.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="physics.js"></script>
@@ -15,7 +15,17 @@
     <header>
       <div class="brand">
         <h1><img alt="一笔之力" src="assets/title.svg"></h1>
-        <span class="day">DAY 01</span>
+        <span class="day">DAY 02</span>
+      </div>
+      <div class="modes experiment" role="group" aria-label="弹力选择，画好后点按可同坡再投">
+        <button id="soft" aria-pressed="true">
+          <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 4Q5 5 9 20Q16 7 22 20Q26 15 32 20"/><circle cx="32" cy="20" r="2.5"/></svg>
+          软弹 <span id="soft-count">0/3</span>
+        </button>
+        <button id="hard" aria-pressed="false">
+          <svg viewBox="0 0 36 24" aria-hidden="true"><path stroke-dasharray="3 3" d="M2 4Q6 8 9 20Q15 -10 23 20Q28 3 33 20"/><circle cx="33" cy="20" r="2.5"/></svg>
+          硬弹 <span id="hard-count">0/3</span>
+        </button>
       </div>
       <div class="tools">
         <div class="score" aria-label="本次入杯数">
@@ -50,6 +60,16 @@
           <defs>
             <path id="spark" d="M0 -14 Q2 -2 11 0 Q2 2 0 14 Q-2 2 -11 0 Q-2 -2 0 -14Z" fill="#ffbf45" stroke="#af5827" stroke-width="1.7" stroke-linejoin="round"/>
           </defs>
+          <g id="trails" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g class="soft">
+              <path id="soft-trail"/>
+              <circle id="soft-peak" visibility="hidden" r="5"/>
+            </g>
+            <g class="hard">
+              <path id="hard-trail" stroke-dasharray="8 10"/>
+              <path id="hard-peak" visibility="hidden" d="M0 -7L7 0L0 7L-7 0Z"/>
+            </g>
+          </g>
           <g id="cup">
             <ellipse cx="8" cy="104" rx="122" ry="17" fill="#773909" opacity=".25"/>
             <g class="steam" fill="none" stroke="white" stroke-linecap="round" stroke-width="5">
@@ -99,18 +119,32 @@
           <g id="confetti"></g>
         </svg>
         <div id="outcome"></div>
+        <aside id="results" aria-live="polite" hidden>
+          <div class="measure">首跳高度 <small>px</small></div>
+          <div class="reading soft"><i></i>软弹 <strong id="soft-height">—</strong></div>
+          <div class="reading hard"><i></i>硬弹 <strong id="hard-height">—</strong></div>
+        </aside>
       </section>
     </div>
     <footer>
       <div id="message" role="status" aria-live="polite"></div>
+      <div id="vote" hidden>
+        <span>更喜欢哪种？</span>
+        <button class="soft" id="prefer-soft" aria-pressed="false">软弹</button>
+        <button class="hard" id="prefer-hard" aria-pressed="false">硬弹</button>
+      </div>
       <div class="actions">
         <button id="hint" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7zM9.5 19h5M11 22h2M9.5 9l2.5 2.5L14.5 9M12 12v4"/></svg>
           <span>提示</span>
         </button>
-        <button id="retry" class="primary">
+        <button id="retry">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.6 8.6 0 1 1 2 8M3.5 4v6h6"/></svg>
           <span>重来</span>
+        </button>
+        <button id="replay" class="experiment primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L19 12L6 20Z" fill="currentColor"/></svg>
+          <span>示范一球</span>
         </button>
       </div>
     </footer>
@@ -120,12 +154,19 @@
       <button class="icon" aria-label="关闭说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       <img src="assets/bean.svg" alt="" width="60" height="60">
       <h2 id="heading">一笔接住咖啡豆</h2>
-      <ol>
+      <ol class="classic">
         <li>从豆子左下方按住，往右下方拖，画一条斜坡。</li>
         <li>松手落豆，从上方掉进杯口就得 1 分。虚线只是参考，试试自己的路线。</li>
         <li>可随时点「重来」换一颗豆子，保留本页得分。需要示范时点「提示」。</li>
       </ol>
+      <ol class="experiment">
+        <li>画一条斜坡，松手落豆。也可以直接点「示范一球」。每次入杯得 1 分。</li>
+        <li>点「软弹」或「硬弹」，在原坡再投。绿实线和橙虚线分别保留两条轨迹。</li>
+        <li>圆点和菱形标出豆子首次碰坡后升到的最高点。高度按豆子中心上升的画布像素计算，没碰到坡就不计次数。</li>
+        <li>同坡各投三次，选出更喜欢的手感。「提示」可以查看示范线。换坡、重来或切换横竖屏会清空对比，保留入杯数。</li>
+      </ol>
       <p id="keyboard">键盘玩法：聚焦画面后用方向键移动斜坡，按住 Shift 配合方向键调整末端，空格落豆，R 重来。</p>
+      <a href="?day=1" id="switch-day">玩 Day 01 经典版</a>
       <button class="primary">来试试</button>
     </form>
   </dialog>

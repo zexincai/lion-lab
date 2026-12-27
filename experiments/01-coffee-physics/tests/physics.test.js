@@ -103,3 +103,78 @@ test('starting inside or crossing upwards does not score', () => {
   assert.equal(s.status, 'falling');
   assert.equal(finish(s).status, 'won');
 });
+
+function trace(config) {
+  const s = create(config);
+  const path = [];
+  let hit = -1;
+  while (s.status === 'falling' && s.time < 5) {
+    step(s);
+    if (hit === -1 && s.firstBounceHeight !== null) hit = path.length;
+    path.push({ x: s.x, y: s.y });
+  }
+  return { s, path, hit };
+}
+
+for (const [name, board, line] of [
+  ['desktop', desktop, slope(160, 260, 600, 370)],
+  ['mobile', mobile, slope(60, 300, 220, 360)]
+]) {
+  test(name + ' repeats each trajectory three times and diverges only after contact', () => {
+    const trials = [0.24, 0.78].map(restitution => {
+      const config = { ...board, line, restitution };
+      const run = trace(config);
+      assert.deepEqual(trace(config), run);
+      assert.deepEqual(trace(config), run);
+      assert.equal(run.s.status, 'won');
+      assert.ok(run.hit > 0);
+
+      // Independently locate the first local maximum on the sampled path.
+      let peak = run.hit;
+      while (run.path[peak + 1]?.y < run.path[peak].y) peak++;
+      assert.deepEqual(run.s.firstPeak, run.path[peak]);
+      assert.equal(run.s.firstBounceHeight, run.path[run.hit].y - run.path[peak].y);
+      const reverse = finish(create({ ...config, line: { ...line, a: line.b, b: line.a } }));
+      assert.ok(Math.abs(reverse.firstBounceHeight - run.s.firstBounceHeight) < 1e-8);
+      return run;
+    });
+    const [soft, hard] = trials;
+    assert.equal(soft.hit, hard.hit);
+    assert.deepEqual(soft.path.slice(0, soft.hit + 1), hard.path.slice(0, hard.hit + 1));
+    assert.ok(hard.s.firstBounceHeight - soft.s.firstBounceHeight > 40);
+  });
+}
+
+test('Day 1 guide shots still follow the default 0.24 trajectory', () => {
+  for (const [board, line, ticks] of [
+    [desktop, slope(160, 240, 600, 370), 236],
+    [mobile, slope(60, 240, 240, 400), 122]
+  ]) {
+    const run = trace({ ...board, line });
+    assert.equal(run.s.status, 'won');
+    assert.equal(run.path.length, ticks);
+    assert.deepEqual(trace({ ...board, line, restitution: 0.24 }), run);
+  }
+});
+
+test('zero restitution counts a contact with no lift, distinct from missing the ramp', () => {
+  const flat = slope(60, 300, 400, 300);
+  const s = finish(create({ ...desktop, line: flat, restitution: 0 }));
+  assert.equal(s.firstBounceHeight, 0);
+  assert.deepEqual(s.firstPeak, { x: desktop.bean.x, y: 300 - 4 - desktop.bean.r });
+  const steep = finish(create({ ...mobile, line: slope(60, 240, 240, 400) }));
+  assert.equal(steep.firstBounceHeight, 0);
+  assert.equal(steep.status, 'won');
+});
+
+test('a rounded endpoint counts, an untouched line and a bank off the cup do not', () => {
+  const endpoint = slope(120, 260, 220, 260);
+  const hit = finish(create({ ...desktop, line: endpoint, restitution: 0.78 }));
+  assert.ok(hit.firstBounceHeight > 0);
+  const short = slope(120, 260, 180, 260);
+  for (const x of [240, 665]) {
+    const s = finish(create({ ...desktop, line: short, bean: { ...desktop.bean, x } }));
+    assert.equal(s.firstBounceHeight, null);
+    assert.equal(s.firstPeak, null);
+  }
+});
